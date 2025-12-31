@@ -1,0 +1,228 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Surprise</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:linear-gradient(120deg,#020024,#090979,#00d4ff);
+  font-family:Times, serif;
+  color: white;
+  overflow:hidden;
+}
+
+/* common */
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hidden{display:none;}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:gold;
+  font-size:16px;
+  margin-top:20px;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-10px;
+  font-size:22px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh); opacity:0;}
+}
+
+/* 2026 */
+#year{
+  font-size:80px;
+  font-weight:bold;
+  text-shadow:0 0 30px pink;
+  margin-top:20px;
+}
+
+/* book */
+.book{
+  width:260px;
+  height:190px;
+  background:pink;
+  color:black;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 0 25px pink;
+}
+.book img{width:100%; border-radius:8px}
+
+/* photos */
+.photo{
+  width:350px;
+  border-radius:15px;
+  box-shadow:0 0 10px red;
+}
+.caption{
+  margin-top:20px;
+  font-size:30px;
+  color:gold;
+}
+.page{
+  width:85%;
+  max-width:350px;
+  background:rgba(255,255,255,0.95);
+  color:#000;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(255,105,180,0.8);
+  border:3px solid #ff69b4;
+}
+
+.page p{
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="s1">
+  <h1>🎁 I have a surprise for you</h1>
+  <button onclick="goNext()">Tap to Open</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="s2">
+  <h1 id="ny">✨ Happy New Year Akku ✨</h1>
+  <div id="year">2026</div>
+  <div class="swipe-btn ">⬆ Swipe Up</div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="s3">
+  <h2>(For my Cutiepie:)</h2>
+  <p>Tap the card to read</p>
+  <div class="book" onclick="openBook()">
+    <b>It is for you my lovely 💖</b>
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<div class="screen hidden" id="msg">
+
+  <div class="page">
+    <p>
+      ma kuch bolna chahta hu bbu ❤️<br><br>
+      No matter what this year holds for you,<br>
+      I hope you always feel supported, valued, and understood.<br><br>
+      ma umid krta hu ki hamesa tumhara sath du,<br>
+      kabhi kabhi thoda buddhu ban jata hu lakin,<br>
+      tumhare liye pyar usse bhi aage hai mera liya 💞<br><br>
+      May every challenge turn into strength 🫂
+    </p>
+  </div>
+
+  <button onclick="showPhotos()">Swipe photos →</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="screen hidden" id="photos">
+  <img id="pimg" class="photo">
+  <div id="pcap" class="caption"></div>
+</div>
+
+<script>
+/* hearts animation */
+let heartInt;
+function startHearts(){
+  heartInt=setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },300);
+}
+
+/* screen 1 → 2 */
+function goNext(){
+  s1.classList.add("hidden");
+  s2.classList.remove("hidden");
+  startHearts();
+}
+
+/* drag 2026 up */
+let startY=0;
+year.addEventListener("touchstart",e=>{
+  startY=e.touches[0].clientY;
+});
+year.addEventListener("touchmove",e=>{
+  let diff=startY - e.touches[0].clientY;
+  if(diff>120){
+    clearInterval(heartInt);
+    s2.classList.add("hidden");
+    s3.classList.remove("hidden");
+  }
+});
+
+/* book open */
+function openBook(){
+  s3.classList.add("hidden");
+  msg.classList.remove("hidden");
+}
+
+/* photos */
+const images=[
+"https://i.imgur.com/XwdIycb.jpeg",
+];
+const captions=[
+ "My love ❤️",
+];
+
+let index=0;
+let startX=0;
+
+function showPhotos(){
+  msg.classList.add("hidden");
+  photos.classList.remove("hidden");
+  pimg.src=images[index];
+  pcap.innerHTML=captions[index];
+}
+
+photos.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+photos.addEventListener("touchmove",e=>{
+  let diff=startX - e.touches[0].clientX;
+  if(diff>120){
+    index++;
+    if(index<images.length){
+      pimg.src=images[index];
+      pcap.innerHTML=captions[index];
+    }else{
+      photos.innerHTML=`
+          <h1>I love you Princess 😘</h1>
+        <img src="https://i.imgur.com/nfxFyxI.jpeg" style="width:440px;border-radius:20px;">
+      `;
+    }
+  }
+});
+</script>
+
+</body>
+</html>
